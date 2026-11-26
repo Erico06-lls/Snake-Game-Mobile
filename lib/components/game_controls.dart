@@ -1,4 +1,3 @@
-
 import 'dart:math' show Point;
 
 import 'package:flame/components.dart';
