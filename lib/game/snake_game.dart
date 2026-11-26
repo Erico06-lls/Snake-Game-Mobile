@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'snake.dart';
 import 'food.dart';
+import 'difficulty.dart';
 import '../components/game_controls.dart';
 import '../components/game_header.dart';
 
@@ -10,7 +11,8 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 
 class SnakeGame extends FlameGame {
-  SnakeGame({this.bestScore = 0});
+  final Difficulty difficulty;
+  SnakeGame({this.bestScore = 0, this.difficulty = Difficulty.normal});
   double headerHeight = 50;
   double controlsHeight = 140;
 
@@ -50,7 +52,7 @@ class SnakeGame extends FlameGame {
   static const double blinkInterval = 0.2;
   static const double gameOverAnimationDuration = 1.2;
 
-  static const double moveInterval = 0.18;
+  double get moveInterval => difficulty.moveInterval;
 
   @override
   Future<void> onLoad() async {

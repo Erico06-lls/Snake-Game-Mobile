@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 import 'snake_game_screen.dart';
+import '../game/difficulty.dart';
 import '../services/score_storage.dart';
 
 class MenuPage extends StatefulWidget {
@@ -13,6 +13,7 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   int highScore = 0;
+  Difficulty selectedDifficulty = Difficulty.normal;
 
   Future<void> _playGame() async {
     final result = await Navigator.push<int>(
@@ -20,26 +21,93 @@ class _MenuPageState extends State<MenuPage> {
       MaterialPageRoute(
         builder: (_) => SnakeGameScreen(
           initialBestScore: highScore,
+          difficulty: selectedDifficulty,
         ),
       ),
     );
 
     if (result != null) {
       await ScoreStorage.saveHighScore(result);
-
       if(!mounted) return;
-
       setState(() {
         highScore = result > highScore ? result : highScore;
       });
     }
   }
 
-  void _showDifficultyMessage() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Le choix de difficulté sera disponible bientôt.'),
-      ),
+  void _showDifficultyDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              backgroundColor: const Color(0xFF8BA34F),
+              title: const Text(
+                'DIFFICULTY',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'PressStart2P',
+                  fontSize: 16,
+                  color: Color(0xFF243016),
+                ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: Difficulty.values.map((difficulty) {
+                  final isSelected = selectedDifficulty == difficulty;
+
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          setDialogState(() {
+                            selectedDifficulty = difficulty;
+                          });
+
+                          setState(() {
+                            selectedDifficulty = difficulty;
+                          });
+
+                          Navigator.pop(dialogContext);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: isSelected
+                              ? const Color(0xFF526B32)
+                              : const Color(0xFF26321A),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 15),
+                        ),
+                        child: Text(
+                          difficulty.label,
+                          style: const TextStyle(
+                            fontFamily: 'PressStart2P',
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text(
+                    'CANCEL',
+                    style: TextStyle(
+                      color: Color(0xFF243016),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
@@ -82,9 +150,7 @@ class _MenuPageState extends State<MenuPage> {
                     color: textColor,
                   ),
                 ),
-
                 const SizedBox(height: 45),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -106,21 +172,26 @@ class _MenuPageState extends State<MenuPage> {
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 55),
-
                 _buildButton(
                   label: 'PLAY',
                   color: darkColor,
                   onPressed: _playGame,
                 ),
-
                 const SizedBox(height: 18),
-
                 _buildButton(
                   label: 'DIFFICULTY',
                   color: darkColor,
-                  onPressed: _showDifficultyMessage,
+                  onPressed: _showDifficultyDialog,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'SELECTED: ${selectedDifficulty.label}',
+                  style: const TextStyle(
+                    fontFamily: 'PressStart2P',
+                    fontSize: 9,
+                    color: textColor,
+                  ),
                 ),
               ],
             ),
