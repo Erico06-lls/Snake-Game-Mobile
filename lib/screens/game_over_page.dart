@@ -33,7 +33,6 @@ class GameOverPage extends StatelessWidget {
                   color: textColor,
                   fontSize: 28,
                   height: 1.8,
-                  fontWeight: FontWeight.normal,
                   letterSpacing: 1.5,
                 ),
               ),
@@ -74,8 +73,8 @@ class GameOverPage extends StatelessWidget {
     required VoidCallback onPressed,
   }) {
     return SizedBox(
-      width: 120,
-      height: 42,
+      width: 190,
+      height: 52,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
@@ -87,8 +86,8 @@ class GameOverPage extends StatelessWidget {
         child: Text(
           label,
           style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

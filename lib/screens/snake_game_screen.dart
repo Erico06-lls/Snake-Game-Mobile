@@ -6,14 +6,13 @@ import '../game/difficulty.dart';
 import '../game/snake_game.dart';
 
 class SnakeGameScreen extends StatefulWidget {
-  final int initialBestScore;
-  final Difficulty difficulty;
-
   const SnakeGameScreen({
     super.key,
     this.initialBestScore = 0,
     this.difficulty = Difficulty.normal,
   });
+  final int initialBestScore;
+  final Difficulty difficulty;
   
   @override
   State<SnakeGameScreen> createState() => _SnakeGameScreenState();

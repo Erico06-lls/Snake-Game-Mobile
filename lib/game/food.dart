@@ -16,10 +16,10 @@ class Food {
     required int rows,
     required Queue<Point<int>> snakeBody,
   }) {
+    position = null;
     if (columns <= 0 || rows <= 0) return;
-
+    if (snakeBody.length >= columns * rows) return;
     final random = math.Random();
-
     Point<int> newPosition;
 
     do {

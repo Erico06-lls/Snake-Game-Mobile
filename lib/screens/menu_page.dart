@@ -6,7 +6,6 @@ import '../services/score_storage.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
-
   @override
   State<MenuPage> createState() => _MenuPageState();
 }
@@ -34,78 +33,70 @@ class _MenuPageState extends State<MenuPage> {
       });
     }
   }
-
+  
   void _showDifficultyDialog() {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              backgroundColor: const Color(0xFF8BA34F),
-              title: const Text(
-                'DIFFICULTY',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'PressStart2P',
-                  fontSize: 16,
-                  color: Color(0xFF243016),
-                ),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: Difficulty.values.map((difficulty) {
-                  final isSelected = selectedDifficulty == difficulty;
+        return AlertDialog(
+          backgroundColor: const Color(0xFF8BA34F),
+          title: const Text(
+            'DIFFICULTY',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'PressStart2P',
+              fontSize: 16,
+              color: Color(0xFF243016),
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: Difficulty.values.map((difficulty) {
+              final isSelected = selectedDifficulty == difficulty;
 
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          setDialogState(() {
-                            selectedDifficulty = difficulty;
-                          });
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        selectedDifficulty = difficulty;
+                      });
 
-                          setState(() {
-                            selectedDifficulty = difficulty;
-                          });
-
-                          Navigator.pop(dialogContext);
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: isSelected
-                              ? const Color(0xFF526B32)
-                              : const Color(0xFF26321A),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                        ),
-                        child: Text(
-                          difficulty.label,
-                          style: const TextStyle(
-                            fontFamily: 'PressStart2P',
-                            fontSize: 10,
-                          ),
-                        ),
-                      ),
+                      Navigator.pop(dialogContext);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: isSelected
+                          ? const Color(0xFF526B32)
+                          : const Color(0xFF26321A),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 15),
                     ),
-                  );
-                }).toList(),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text(
-                    'CANCEL',
-                    style: TextStyle(
-                      color: Color(0xFF243016),
-                      fontWeight: FontWeight.bold,
+                    child: Text(
+                      difficulty.label,
+                      style: const TextStyle(
+                        fontFamily: 'PressStart2P',
+                        fontSize: 10,
+                      ),
                     ),
                   ),
                 ),
-              ],
-            );
-          },
+              );
+            }).toList(),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text(
+                'CANCEL',
+                style: TextStyle(
+                  color: Color(0xFF243016),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
         );
       },
     );

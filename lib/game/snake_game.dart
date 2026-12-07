@@ -1,13 +1,14 @@
 import 'dart:math' as math;
 
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+
 import 'snake.dart';
 import 'food.dart';
 import 'difficulty.dart';
+
 import '../components/game_controls.dart';
 import '../components/game_header.dart';
-
-import 'package:flame/game.dart';
-import 'package:flutter/material.dart';
 
 class SnakeGame extends FlameGame {
   final Difficulty difficulty;
@@ -94,7 +95,7 @@ class SnakeGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
 
-    if (columns <= 0 || rows <= 0) return;
+    if (columns <= 0 || rows <= 0 || snake.body.isEmpty) return;
     if (_gameOver) {
       _gameOverTimer += dt;
       _snakeVisible = (_gameOverTimer / blinkInterval).floor().isEven;
@@ -345,5 +346,4 @@ class SnakeGame extends FlameGame {
 
     super.render(canvas);
   }
-
 }

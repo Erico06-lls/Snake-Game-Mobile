@@ -82,9 +82,9 @@ class Snake {
     final headPaint = Paint()
       ..color = const Color(0xFF8BD96B);
 
-    for (var i = 0; i < body.length; i++) {
-      final segment = body.elementAt(i);
+    var index = 0;
 
+    for (final segment in body) {
       final cellRect = Rect.fromLTWH(
         gridRect.left + segment.x * cellSize,
         gridRect.top + segment.y * cellSize,
@@ -92,14 +92,16 @@ class Snake {
         cellSize,
       );
 
-      final rect = i == 0
+      final rect = index == 0
           ? cellRect
           : cellRect.deflate(cellSize * 0.06);
 
       canvas.drawRect(
         rect,
-        i == 0 ? headPaint : bodyPaint,
+        index == 0 ? headPaint : bodyPaint,
       );
+
+      index++;
     }
   }
 }

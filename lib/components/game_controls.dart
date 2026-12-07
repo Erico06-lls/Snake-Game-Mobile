@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:math' show Point;
 
 import 'package:flame/components.dart';
@@ -12,8 +13,11 @@ class GameControls extends PositionComponent with TapCallbacks {
 
   final void Function(Point<int> direction) onDirectionChanged;
 
-  static const double buttonSize = 66;
-  static const double gap = 8;
+  double get buttonSize {
+    final availableSize = math.max(0.0,math.min(size.x, size.y) - 16,);
+    return math.min(66.0, availableSize / 3.24).toDouble();
+  }
+  double get gap => buttonSize * 0.12;
 
   bool _isTouching = false;
   double _pressProgress = 0;
