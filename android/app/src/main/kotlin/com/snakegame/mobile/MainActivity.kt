@@ -1,4 +1,4 @@
-package com.example.snake_flutter
+package com.snakegame.mobile
 
 import io.flutter.embedding.android.FlutterActivity
 
