@@ -15,9 +15,9 @@ class GameControls extends PositionComponent with TapCallbacks {
 
   double get buttonSize {
     final availableSize = math.max(0.0,math.min(size.x, size.y) - 16,);
-    return math.min(66.0, availableSize / 3.24).toDouble();
+    return math.min(76.0, availableSize / 3.3).toDouble();
   }
-  double get gap => buttonSize * 0.12;
+  double get gap => buttonSize * 0.14;
 
   bool _isTouching = false;
   double _pressProgress = 0;
@@ -35,6 +35,9 @@ class GameControls extends PositionComponent with TapCallbacks {
       width: buttonSize,
       height: buttonSize,
     );
+  }
+  Rect _touchRect(double centerX, double centerY) {
+    return _buttonRect(centerX, centerY).inflate(12);
   }
 
   @override
@@ -112,27 +115,46 @@ class GameControls extends PositionComponent with TapCallbacks {
     double centerX,
     double centerY,
     String direction,
-    ) {
+  ) {
     final rect = _buttonRect(centerX, centerY);
     final isPressed = _pressedDirection == direction;
     final progress = isPressed ? _pressProgress : 0.0;
 
     final animatedRect = rect.deflate(4 * progress);
+    final radius = const Radius.circular(18);
 
+    // Ombre du bouton
+    if (progress < 0.9) {
+      final shadowRect = animatedRect.shift(
+        Offset(0, 3 * (1 - progress)),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(shadowRect, radius),
+        Paint()
+          ..color = Colors.black.withValues(
+            alpha: 0.35 * (1 - progress),
+          ),
+      );
+    }
+
+    // Couleur du bouton
     final buttonColor = Color.lerp(
       _buttonPaint.color,
       _pressedButtonPaint.color,
       progress,
     );
-
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        animatedRect,
-        const Radius.circular(18),
-      ),
+      RRect.fromRectAndRadius(animatedRect, radius),
       Paint()..color = buttonColor!,
     );
 
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(animatedRect, radius),
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.12)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
     _drawArrow(canvas, centerX, centerY, direction);
   }
 
@@ -145,22 +167,27 @@ class GameControls extends PositionComponent with TapCallbacks {
     final centerY = size.y / 2;
     final offset = buttonSize + gap;
 
-    if (_buttonRect(centerX, centerY - offset).contains(point)) {
+    String? direction;
+    Point<int>? movement;
+
+    if (_touchRect(centerX, centerY - offset).contains(point)) {
+      direction = 'up';
+      movement = const Point<int>(0, -1);
+    } else if (_touchRect(centerX - offset, centerY).contains(point)) {
+      direction = 'left';
+      movement = const Point<int>(-1, 0);
+    } else if (_touchRect(centerX + offset, centerY).contains(point)) {
+      direction = 'right';
+      movement = const Point<int>(1, 0);
+    } else if (_touchRect(centerX, centerY + offset).contains(point)) {
+      direction = 'down';
+      movement = const Point<int>(0, 1);
+    }
+
+    if (movement != null) {
       _isTouching = true;
-      _pressedDirection = 'up';
-      onDirectionChanged(const Point<int>(0, -1));
-    } else if (_buttonRect(centerX - offset, centerY).contains(point)) {
-      _isTouching = true;
-      _pressedDirection = 'left';
-      onDirectionChanged(const Point<int>(-1, 0));
-    } else if (_buttonRect(centerX + offset, centerY).contains(point)) {
-      _isTouching = true;
-      _pressedDirection = 'right';
-      onDirectionChanged(const Point<int>(1, 0));
-    } else if (_buttonRect(centerX, centerY + offset).contains(point)) {
-      _isTouching = true;
-      _pressedDirection = 'down';
-      onDirectionChanged(const Point<int>(0, 1));
+      _pressedDirection = direction;
+      onDirectionChanged(movement);
     }
   }
 

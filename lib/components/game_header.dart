@@ -22,7 +22,7 @@ class GameHeader extends PositionComponent {
   );
 
   final Paint _backgroundPaint = Paint()
-    ..color = const Color(0xFF292929);
+    ..color = const Color(0xFF14251A);
 
   @override
   Future<void> onLoad() async {
@@ -47,6 +47,16 @@ class GameHeader extends PositionComponent {
       _backgroundPaint,
     );
 
+    final dividerPaint = Paint()
+      ..color = const Color(0xFF536456)
+      ..strokeWidth = 1;
+
+    canvas.drawLine(
+      Offset(size.x / 2, size.y * 0.22),
+      Offset(size.x / 2, size.y * 0.78),
+      dividerPaint,
+    );
+
     _drawScore(
       canvas,
       centerX: size.x * 0.25,
@@ -68,17 +78,18 @@ class GameHeader extends PositionComponent {
     required int value,
     required ui.Image? image,
   }) {
-    final iconSize = size.y * 0.55;
-    const spacing = 10.0;
+    final iconSize = size.y * 0.58;
+    const spacing = 12.0;
 
     final text = '$value';
 
     _textPainter.text = TextSpan(
       text: text,
       style: const TextStyle(
-        color: Colors.white,
-        fontSize: 22,
+        color: Color(0xFFF1F1E8),
+        fontSize: 24,
         fontWeight: FontWeight.bold,
+        letterSpacing: 1.2,
       ),
     );
 

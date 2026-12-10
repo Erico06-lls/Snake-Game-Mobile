@@ -195,7 +195,7 @@ class SnakeGame extends FlameGame {
   }
 
   @override
-  Color backgroundColor() => Colors.black;
+  Color backgroundColor() => const Color(0xFF14251A);
 
   @override
   void onGameResize(Vector2 size) {
@@ -204,11 +204,11 @@ class SnakeGame extends FlameGame {
     if (size.x <= 0 || size.y <= 0) return;
 
     headerHeight = (size.y * 0.08).clamp(45.0, 65.0);
-    controlsHeight =(size.y * 0.25).clamp(170.0, 210.0);
+    controlsHeight =(size.y * 0.32).clamp(195.0, 230.0);
 
     if (headerHeight + controlsHeight + 100 >size.y) {
       headerHeight = size.y * 0.10;
-      controlsHeight = size.y * 0.28;
+      controlsHeight = size.y * 0.32;
     }
 
     headerRect = Rect.fromLTWH(0, 0, size.x, headerHeight,);
@@ -240,14 +240,11 @@ class SnakeGame extends FlameGame {
     arenaRect = Rect.fromLTRB(0, headerHeight, size.x, size.y - controlsHeight,);
 
     final availableWidth = math.max(0.0, size.x - 2 * horizontalMargin - 2 * borderWidth);
-
     if (availableWidth < targetCellSize) return;
 
     columns = math.max(1, (availableWidth / targetCellSize).floor(),);
     cellSize = availableWidth / columns;
-
     final availableHeight = math.max(0.0, arenaRect.height - 2 * verticalMargin - 2 * borderWidth,);
-
     rows = math.max(1, (availableHeight / cellSize).floor(),);
 
     final gridWidth = columns * cellSize;
@@ -257,7 +254,6 @@ class SnakeGame extends FlameGame {
     final frameHeight = gridHeight + 2 * borderWidth;
 
     final frameLeft = (size.x - frameWidth) / 2;
-
     final frameTop = arenaRect.top + (arenaRect.height - frameHeight) / 2;
 
     frameRect = Rect.fromLTWH(
@@ -294,18 +290,8 @@ class SnakeGame extends FlameGame {
   @override
   void render(Canvas canvas) {
     canvas.drawRect(
-      headerRect,
-      Paint()..color = const Color(0xFF292929),
-    );
-
-    canvas.drawRect(
-      arenaRect,
+      Rect.fromLTWH(0, 0, size.x, size.y),
       Paint()..color = const Color(0xFF14251A),
-    );
-
-    canvas.drawRect(
-      controlsRect,
-      Paint()..color = const Color(0xFF292929),
     );
 
     if (columns > 0 && rows > 0 && cellSize > 0) {
@@ -315,8 +301,8 @@ class SnakeGame extends FlameGame {
       );
 
       final gridPaint = Paint()
-        ..color = const Color(0xFF304336)
-        ..strokeWidth = 0.5;
+        ..color = const Color(0xFF293C30)
+        ..strokeWidth = 0.7;
 
       for (int col = 0; col <= columns; col++) {
         final x = gridRect.left + col * cellSize;
@@ -352,12 +338,15 @@ class SnakeGame extends FlameGame {
         );
       }
 
-      canvas.drawRect(
-        frameRect.deflate(borderWidth / 2),
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          frameRect.deflate(borderWidth / 2),
+          const Radius.circular(14),
+        ),
         Paint()
-          ..color = const Color(0xFF71C66A)
+          ..color = const Color(0xFF6B9877)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = borderWidth,
+          ..strokeWidth = 2,
       );
     }
 
