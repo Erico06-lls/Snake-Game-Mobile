@@ -29,6 +29,9 @@ class SnakeGame extends FlameGame {
 
   final Snake snake = Snake();
   final Food food = Food();
+
+  math.Point<int>? _pendingDirection;
+
   GameControls? gameControls;
   GameHeader? gameHeader;
 
@@ -64,8 +67,14 @@ class SnakeGame extends FlameGame {
         controlsRect.height,
       ),
       onDirectionChanged: (direction) {
-        if (_gameOver) return;
-        snake.changeDirection(direction);
+        if (_gameOver || _pendingDirection != null) return;
+        final isValid = direction.x.abs() + direction.y.abs() == 1;
+        if (!isValid) return;
+        if (direction.x == -snake.direction.x &&
+            direction.y == -snake.direction.y) {
+          return;
+        }
+        _pendingDirection = direction;
       },
     );
     controls.position = Vector2(
@@ -114,6 +123,13 @@ class SnakeGame extends FlameGame {
 
     if (_moveTimer >= moveInterval) {
       _moveTimer -= moveInterval;
+
+      final pendingDirection = _pendingDirection;
+      if (pendingDirection != null) {
+        snake.changeDirection(pendingDirection);
+        _pendingDirection = null;
+      }
+
       final head = snake.body.first;
       final nextHead = math.Point<int>(
         head.x + snake.direction.x,
@@ -155,6 +171,7 @@ class SnakeGame extends FlameGame {
     if (columns <= 0 || rows <= 0) return;
     score = 0;
     snake.reset(columns, rows);
+    _pendingDirection = null;
 
     food.spawn(
       columns: columns,
