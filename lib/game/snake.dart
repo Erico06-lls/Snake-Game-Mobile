@@ -68,7 +68,7 @@ class Snake {
     body.addLast(Point<int>(headX - 1, headY));
     body.addLast(Point<int>(headX - 2, headY));
   }
-
+ 
   void render(
     Canvas canvas, {
     required Rect gridRect,
@@ -82,6 +82,8 @@ class Snake {
     final headPaint = Paint()
       ..color = const Color(0xFF8BD96B);
 
+    final radius = Radius.circular(cellSize * 0.22);
+
     var index = 0;
 
     for (final segment in body) {
@@ -92,16 +94,45 @@ class Snake {
         cellSize,
       );
 
-      final rect = index == 0
-          ? cellRect
-          : cellRect.deflate(cellSize * 0.06);
+      final rect = cellRect.deflate(cellSize * 0.06);
 
-      canvas.drawRect(
-        rect,
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, radius),
         index == 0 ? headPaint : bodyPaint,
       );
 
       index++;
     }
+
+    final head = body.first;
+
+    final headCenter = Offset(
+      gridRect.left + (head.x + 0.5) * cellSize,
+      gridRect.top + (head.y + 0.5) * cellSize,
+    );
+
+    final eyePaint = Paint()..color = const Color(0xFF17251A);
+    final eyeRadius = cellSize * 0.075;
+    final eyeOffset = cellSize * 0.19;
+
+    Offset eye1;
+    Offset eye2;
+
+    if (direction.x == 1) {
+      eye1 = headCenter + Offset(eyeOffset, -eyeOffset);
+      eye2 = headCenter + Offset(eyeOffset, eyeOffset);
+    } else if (direction.x == -1) {
+      eye1 = headCenter + Offset(-eyeOffset, -eyeOffset);
+      eye2 = headCenter + Offset(-eyeOffset, eyeOffset);
+    } else if (direction.y == -1) {
+      eye1 = headCenter + Offset(-eyeOffset, -eyeOffset);
+      eye2 = headCenter + Offset(eyeOffset, -eyeOffset);
+    } else {
+      eye1 = headCenter + Offset(-eyeOffset, eyeOffset);
+      eye2 = headCenter + Offset(eyeOffset, eyeOffset);
+    }
+
+    canvas.drawCircle(eye1, eyeRadius, eyePaint);
+    canvas.drawCircle(eye2, eyeRadius, eyePaint);
   }
 }

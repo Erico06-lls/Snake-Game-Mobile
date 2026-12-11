@@ -42,21 +42,45 @@ class Food {
     if (foodPosition == null || cellSize <= 0) return;
 
     final center = Offset(
-      gridRect.left +
-          foodPosition.x * cellSize +
-          cellSize / 2,
-      gridRect.top +
-          foodPosition.y * cellSize +
-          cellSize / 2,
+      gridRect.left + (foodPosition.x + 0.5) * cellSize,
+      gridRect.top + (foodPosition.y + 0.5) * cellSize,
     );
 
-    final paint = Paint()
+    final radius = cellSize * 0.32;
+
+    final applePaint = Paint()
       ..color = const Color(0xFFE53935);
 
     canvas.drawCircle(
-      center,
-      cellSize * 0.38,
-      paint,
+      center.translate(-radius * 0.25, 0),
+      radius * 0.78,
+      applePaint,
     );
+
+    canvas.drawCircle(
+      center.translate(radius * 0.25, 0),
+      radius * 0.78,
+      applePaint,
+    );
+
+    final leafPaint = Paint()
+      ..color = const Color(0xFF8BD96B);
+
+    final leafPath = Path()
+      ..moveTo(center.dx, center.dy - radius * 0.75)
+      ..quadraticBezierTo(
+        center.dx + radius * 0.8,
+        center.dy - radius * 1.5,
+        center.dx + radius * 0.9,
+        center.dy - radius * 0.65,
+      )
+      ..quadraticBezierTo(
+        center.dx + radius * 0.35,
+        center.dy - radius * 0.45,
+        center.dx,
+        center.dy - radius * 0.75,
+      );
+
+    canvas.drawPath(leafPath, leafPaint);
   }
 }

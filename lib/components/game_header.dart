@@ -57,6 +57,18 @@ class GameHeader extends PositionComponent {
       dividerPaint,
     );
 
+    _drawLabel(
+      canvas,
+      label: 'SCORE',
+      centerX: size.x * 0.25,
+    );
+
+    _drawLabel(
+      canvas,
+      label: 'RECORD',
+      centerX: size.x * 0.75,
+    );
+
     _drawScore(
       canvas,
       centerX: size.x * 0.25,
@@ -99,7 +111,7 @@ class GameHeader extends PositionComponent {
     final startX = centerX - totalWidth / 2;
     final iconRect = Rect.fromLTWH(
       startX,
-      (size.y - iconSize) / 2,
+      size.y * 0.30,
       iconSize,
       iconSize,
     );
@@ -122,7 +134,36 @@ class GameHeader extends PositionComponent {
       canvas,
       Offset(
         startX + iconSize + spacing,
-        (size.y - _textPainter.height) / 2,
+        size.y * 0.30,
+      ),
+    );
+  }
+
+  void _drawLabel(
+    Canvas canvas, {
+    required String label,
+    required double centerX,
+  }) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: const TextStyle(
+          color: Color(0xFF9BAF9D),
+          fontSize: 9,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 1.5,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    );
+
+    painter.layout();
+
+    painter.paint(
+      canvas,
+      Offset(
+        centerX - painter.width / 2,
+        size.y * 0.08,
       ),
     );
   }

@@ -39,14 +39,14 @@ class _MenuPageState extends State<MenuPage> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF8BA34F),
+          backgroundColor: const Color(0xFF1D3325),
           title: const Text(
             'DIFFICULTY',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'PressStart2P',
               fontSize: 16,
-              color: Color(0xFF243016),
+              color: Color(0xFFF1F1E8),
             ),
           ),
           content: Column(
@@ -118,9 +118,9 @@ class _MenuPageState extends State<MenuPage> {
 
   @override
   Widget build(BuildContext context) {
-    const backgroundColor = Color(0xFF8BA34F);
-    const darkColor = Color(0xFF26321A);
-    const textColor = Color(0xFF243016);
+  const backgroundColor = Color(0xFF14251A);
+  const darkColor = Color(0xFF294633);
+  const textColor = Color(0xFFF1F1E8);
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -156,8 +156,10 @@ class _MenuPageState extends State<MenuPage> {
                         'HIGH SCORE: $highScore',
                         style: const TextStyle(
                           fontFamily: 'PressStart2P',
-                          fontSize: 10,
-                          color: textColor,
+                          fontSize: 11,
+                          color: Color(0xFF8BD96B),
+                          letterSpacing: 1,
+                          height: 1.8,
                         ),
                       ),
                     ),

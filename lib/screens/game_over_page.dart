@@ -12,9 +12,9 @@ class GameOverPage extends StatelessWidget {
     required this.onMenu,
   });
 
-  static const Color backgroundColor = Color(0xFF8BA34F);
-  static const Color buttonColor = Color(0xFF26321A);
-  static const Color textColor = Color(0xFF243016);
+  static const Color backgroundColor = Color(0xFF14251A);
+  static const Color buttonColor = Color(0xFF294633);
+  static const Color textColor = Color(0xFFF1F1E8);
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +43,10 @@ class GameOverPage extends StatelessWidget {
                 'Your score: $score',
                 style: const TextStyle(
                   fontFamily: 'PressStart2P',
-                  color: textColor,
-                  fontSize: 11,
+                  color: Color(0xFF8BD96B),
+                  fontSize: 13,
+                  letterSpacing: 1,
+                  height: 1.8,
                 ),
               ),
 
